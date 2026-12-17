@@ -60,7 +60,7 @@ def assert_disjoint(win, widgets, what):
 
 @pytest.mark.parametrize("size", [(1920, 1040), (1536, 824), (1366, 728), (1280, 680), (1280, 600)])
 def test_nothing_overlaps_or_is_clipped(app, rec, size):
-    from bms_analyzer.gui.widgets import EventCard
+    from canbus_decoder.gui.widgets import EventCard
     win = make_window(app, rec, *size)
     assert_disjoint(win, [win.chip_all, *win.chips.values()], "chip")
     assert_disjoint(win, [win.hero_speed, win.hero_soc, win.hero_pow], "kartu utama")
