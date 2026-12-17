@@ -5,11 +5,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from bms_analyzer import Dbc, load_recording
-from bms_analyzer.analysis import key_events
-from bms_analyzer.dataset import data_warnings
-from bms_analyzer.paths import DEFAULT_DBC, resource_path
-from bms_analyzer.sample import write_sample_csv_mixed
+from canbus_decoder import Dbc, load_recording
+from canbus_decoder.analysis import key_events
+from canbus_decoder.dataset import data_warnings
+from canbus_decoder.paths import DEFAULT_DBC, resource_path
+from canbus_decoder.sample import write_sample_csv_mixed
 
 ROOT = Path(__file__).resolve().parents[1]
 COMBINED = ROOT / "definitions" / "Combined_BMS_VCU_CAN_Protocol.dbc"
