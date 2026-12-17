@@ -4,8 +4,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from bms_analyzer import Dbc, decode_signal, group_files, load_recording
-from bms_analyzer.sample import cycle_values, encode, write_sample_csv
+from canbus_decoder import Dbc, decode_signal, group_files, load_recording
+from canbus_decoder.sample import cycle_values, encode, write_sample_csv
 
 ROOT = Path(__file__).resolve().parents[1]
 DBC = ROOT / "definitions" / "bms_batt_pack.dbc"
