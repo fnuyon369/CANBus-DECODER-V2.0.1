@@ -9,9 +9,9 @@ pytest.importorskip("pyqtgraph")
 
 from PySide6 import QtCore, QtWidgets  # noqa: E402
 
-from bms_analyzer import Dbc, load_recording  # noqa: E402
-from bms_analyzer.gui.theme import QSS  # noqa: E402
-from bms_analyzer.sample import write_sample_csv_mixed  # noqa: E402
+from canbus_decoder import Dbc, load_recording  # noqa: E402
+from canbus_decoder.gui.theme import QSS  # noqa: E402
+from canbus_decoder.sample import write_sample_csv_mixed  # noqa: E402
 
 COMBINED = Path(__file__).resolve().parents[1] / "definitions" / "Combined_BMS_VCU_CAN_Protocol.dbc"
 
@@ -32,7 +32,7 @@ def rec(tmp_path_factory):
 
 
 def make_window(app, rec, w, h):
-    from bms_analyzer.gui.main_window import MainWindow
+    from canbus_decoder.gui.main_window import MainWindow
     win = MainWindow()
     geo = QtCore.QRect(0, 0, w, h)
     win._available_geometry = lambda: geo
@@ -95,7 +95,7 @@ def test_chart_gets_most_of_the_space_on_large_screens(app, rec):
 
 
 def test_window_fits_the_device_screen(app, rec):
-    from bms_analyzer.gui.main_window import MainWindow
+    from canbus_decoder.gui.main_window import MainWindow
     win = MainWindow()
     for w, h in ((1366, 728), (1280, 680), (1920, 1040)):
         geo = QtCore.QRect(0, 0, w, h)
