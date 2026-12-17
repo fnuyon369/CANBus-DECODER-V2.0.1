@@ -1,8 +1,8 @@
 from openpyxl import load_workbook
 
-from bms_analyzer import Dbc, load_recording
-from bms_analyzer.exporter import export_csv, export_xlsx
-from bms_analyzer.sample import write_sample_csv
+from canbus_decoder import Dbc, load_recording
+from canbus_decoder.exporter import export_csv, export_xlsx
+from canbus_decoder.sample import write_sample_csv
 from pathlib import Path
 
 DBC = Path(__file__).resolve().parents[1] / "definitions" / "bms_batt_pack.dbc"
