@@ -1,0 +1,3 @@
+# Untuk tahap berikutnya: pembacaan LIVE dari CAN USB adapter
+-r requirements.txt
+python-can>=4.3

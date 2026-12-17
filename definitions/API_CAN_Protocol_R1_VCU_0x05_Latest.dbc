@@ -1,0 +1,276 @@
+VERSION ""
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: VCU INV BMS METER CHG BMS_PC
+
+BO_ 2315322640 VCU_Control_Command_V2: 8 VCU
+ SG_ ThrottleADC_12bit : 0|16@1+ (1,0) [0|4095] "" INV
+ SG_ MaxRPMLimiter_V2 : 16|16@1+ (1,0) [0|65535] "RPM" INV
+ SG_ DischargeCurrentLimit_V2 : 32|8@1+ (1,0) [0|200] "A" INV
+ SG_ ChargeCurrentLimit_V2 : 40|8@1+ (1,0) [0|200] "A" INV
+ SG_ LockMode_V2 : 48|1@1+ (1,0) [0|1] "" INV
+ SG_ SideStand_V2 : 49|1@1+ (1,0) [0|1] "" INV
+ SG_ EmergencyMode_V2 : 50|1@1+ (1,0) [0|1] "" INV
+ SG_ ReverseMode_V2 : 51|1@1+ (1,0) [0|1] "" INV
+ SG_ EnableRPMLimiter_V2 : 52|1@1+ (1,0) [0|1] "" INV
+ SG_ BrakingMode_V2 : 53|1@1+ (1,0) [0|1] "" INV
+ SG_ ChargingMode_V2 : 54|1@1+ (1,0) [0|1] "" INV
+ SG_ DriveMode_V2 : 56|3@1+ (1,0) [0|4] "" INV
+
+BO_ 2315323408 INV_Status_Telemetry: 8 INV
+ SG_ MotorError : 0|1@1+ (1,0) [0|1] "" METER,VCU
+ SG_ HallError : 1|1@1+ (1,0) [0|1] "" METER,VCU
+ SG_ ThrottleError : 2|1@1+ (1,0) [0|1] "" METER,VCU
+ SG_ ControllerError : 3|1@1+ (1,0) [0|1] "" METER,VCU
+ SG_ BrakeError : 4|1@1+ (1,0) [0|1] "" METER,VCU
+ SG_ LimpHomeMode : 5|1@1+ (1,0) [0|1] "" METER,VCU
+ SG_ LockMotorState : 8|1@1+ (1,0) [0|1] "" METER,VCU
+ SG_ BrakeState : 9|1@1+ (1,0) [0|1] "" METER,VCU
+ SG_ CruiseState : 10|1@1+ (1,0) [0|1] "" METER,VCU
+ SG_ SideStandState : 11|1@1+ (1,0) [0|1] "" METER,VCU
+ SG_ PRND_Status : 12|2@1+ (1,0) [0|3] "" METER,VCU
+ SG_ GearModeStatus : 14|2@1+ (1,0) [0|3] "" METER,VCU
+ SG_ MotorRPM : 16|16@1+ (1,0) [0|65535] "RPM" METER,VCU
+ SG_ InverterTemp : 32|8@1+ (1,0) [0|175] "C" METER,VCU
+ SG_ MotorTemp : 40|8@1+ (1,0) [0|189] "C" METER,VCU
+ SG_ RimSize : 48|8@1+ (1,0) [0|255] "inch" METER
+ SG_ OverCurrentFlag : 56|1@1+ (1,0) [0|1] "" METER,VCU
+ SG_ OverVoltageFlag : 57|1@1+ (1,0) [0|1] "" METER,VCU
+ SG_ UnderVoltageFlag : 58|1@1+ (1,0) [0|1] "" METER,VCU
+ SG_ InverterOverTempFlag : 59|1@1+ (1,0) [0|1] "" METER,VCU
+ SG_ MotorOverTempFlag : 60|1@1+ (1,0) [0|1] "" METER,VCU
+ SG_ PowerSavingModeFlag : 61|1@1+ (1,0) [0|1] "" METER,VCU
+
+BO_ 2315323664 BMS_Design_Limits: 8 BMS
+ SG_ DesignMaxPackVoltage : 0|16@1+ (0.01,0) [0|110] "V" CHG,BMS_PC
+ SG_ DesignPackCapacity : 16|16@1+ (0.01,0) [0|655.35] "Ah" METER,CHG,BMS_PC
+ SG_ DesignMaxChargeCurrent : 32|8@1+ (1,0) [0|255] "A" CHG,BMS_PC
+ SG_ DesignMaxDischargeCurrent : 40|8@1+ (1,0) [0|255] "A" METER,BMS_PC
+ SG_ DesignMaxCellVoltage : 48|8@1+ (0.01,2.0) [2.0|4.55] "V" CHG,BMS_PC
+ SG_ DesignMinCellVoltage : 56|8@1+ (0.01,2.0) [2.0|4.55] "V" CHG,BMS_PC
+
+BO_ 2315323665 BMS_Status_Temp: 8 BMS
+ SG_ MeasuredPackVoltage : 0|8@1+ (0.5,0) [0|100] "V" METER,BMS_PC
+ SG_ BatteryChargeStatus : 8|1@1+ (1,0) [0|1] "" INV,METER
+ SG_ BatteryOverChargeStatus : 9|1@1+ (1,0) [0|1] "" BMS_PC
+ SG_ BatteryOverDischargeStatus : 10|1@1+ (1,0) [0|1] "" BMS_PC
+ SG_ BatteryChargeOverCurrent : 11|1@1+ (1,0) [0|1] "" BMS_PC
+ SG_ BatteryDischargeOverCurrent : 12|1@1+ (1,0) [0|1] "" BMS_PC
+ SG_ BatteryOverTempStatus : 13|1@1+ (1,0) [0|1] "" METER,BMS_PC
+ SG_ BatteryUnderTempStatus : 14|1@1+ (1,0) [0|1] "" BMS_PC
+ SG_ BatteryTemp1 : 16|8@1+ (0.5,-25) [-25|75] "C" METER,CHG,BMS_PC
+ SG_ BatteryTemp2 : 24|8@1+ (0.5,-25) [-25|75] "C" METER,CHG,BMS_PC
+ SG_ BatteryTemp3 : 32|8@1+ (0.5,-25) [-25|75] "C" METER,CHG,BMS_PC
+ SG_ BatteryTemp4 : 40|8@1+ (0.5,-25) [-25|75] "C" METER,CHG,BMS_PC
+ SG_ BatteryTemp5 : 48|8@1+ (0.5,-25) [-25|75] "C" METER,CHG,BMS_PC
+ SG_ BatteryTemp6 : 56|8@1+ (0.5,-25) [-25|75] "C" METER,CHG,BMS_PC
+
+BO_ 2315782418 BMS_Cell_Voltages_1_8: 8 BMS
+ SG_ CellVoltage_1 : 0|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_2 : 8|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_3 : 16|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_4 : 24|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_5 : 32|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_6 : 40|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_7 : 48|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_8 : 56|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+
+BO_ 2315323667 BMS_Cell_Voltages_9_16: 8 BMS
+ SG_ CellVoltage_9 : 0|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_10 : 8|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_11 : 16|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_12 : 24|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_13 : 32|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_14 : 40|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_15 : 48|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_16 : 56|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+
+BO_ 2315323668 BMS_Cell_Voltages_17_24: 8 BMS
+ SG_ CellVoltage_17 : 0|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_18 : 8|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_19 : 16|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_20 : 24|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_21 : 32|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_22 : 40|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_23 : 48|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+ SG_ CellVoltage_24 : 56|8@1+ (0.01,2.0) [2.0|4.55] "V" METER,BMS_PC
+
+BO_ 2315323669 BMS_SOC_Current_Cycle: 8 BMS
+ SG_ BatteryCycleCount : 0|16@1+ (1,0) [0|65535] "cycle" METER,BMS_PC
+ SG_ BatteryCurrent : 16|16@1- (0.1,0) [-3276.8|3276.7] "A" METER,BMS_PC
+ SG_ BatterySOC : 32|8@1+ (0.5,0) [0|100] "%" METER,BMS_PC
+ SG_ BatterySOH : 40|8@1+ (0.5,0) [0|100] "%" METER,BMS_PC
+ SG_ ChargeMosfetTemp : 48|8@1+ (1,-25) [-25|229] "C" BMS_PC
+ SG_ DischargeMosfetTemp : 56|8@1+ (1,-25) [-25|229] "C" BMS_PC
+
+BO_ 2316044560 BMS_PC_Diag_Summary: 8 BMS
+ SG_ PC_DesignCapacity : 0|16@1+ (0.01,0) [0|655.35] "Ah" BMS_PC
+ SG_ PC_RatedVoltage : 16|8@1+ (1,0) [0|255] "V" BMS_PC
+ SG_ PC_PackMaxTemp : 24|8@1+ (0.5,-25) [-25|75] "C" BMS_PC
+ SG_ PC_PackMinTemp : 32|8@1+ (0.5,-25) [-25|75] "C" BMS_PC
+ SG_ PC_ChargeMosfetTemp : 40|8@1+ (1,-25) [-25|229] "C" BMS_PC
+ SG_ PC_DischargeMosfetTemp : 48|8@1+ (1,-25) [-25|229] "C" BMS_PC
+ SG_ PC_MaxAllowDischargeCurr : 56|8@1+ (1,0) [0|255] "A" BMS_PC
+
+BO_ 2316044561 BMS_Pack_Model_Str: 8 BMS
+ SG_ PackModelChar_1 : 0|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackModelChar_2 : 8|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackModelChar_3 : 16|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackModelChar_4 : 24|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackModelChar_5 : 32|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackModelChar_6 : 40|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackModelChar_7 : 48|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackModelChar_8 : 56|8@1+ (1,0) [0|255] "" BMS_PC
+
+BO_ 2316044562 BMS_Cell_Model_Str: 8 BMS
+ SG_ CellModelChar_1 : 0|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ CellModelChar_2 : 8|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ CellModelChar_3 : 16|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ CellModelChar_4 : 24|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ CellModelChar_5 : 32|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ CellModelChar_6 : 40|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ CellModelChar_7 : 48|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ CellModelChar_8 : 56|8@1+ (1,0) [0|255] "" BMS_PC
+
+BO_ 2316044563 BMS_Pack_Serial_Part1: 8 BMS
+ SG_ PackSerialChar_1 : 0|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackSerialChar_2 : 8|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackSerialChar_3 : 16|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackSerialChar_4 : 24|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackSerialChar_5 : 32|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackSerialChar_6 : 40|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackSerialChar_7 : 48|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackSerialChar_8 : 56|8@1+ (1,0) [0|255] "" BMS_PC
+
+BO_ 2316044564 BMS_Pack_Serial_Part2: 8 BMS
+ SG_ PackSerialChar_9 : 0|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackSerialChar_10 : 8|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackSerialChar_11 : 16|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackSerialChar_12 : 24|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackSerialChar_13 : 32|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackSerialChar_14 : 40|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackSerialChar_15 : 48|8@1+ (1,0) [0|255] "" BMS_PC
+ SG_ PackSerialChar_16 : 56|8@1+ (1,0) [0|255] "" BMS_PC
+
+BO_ 2315323920 METER_Control_Command: 8 METER
+ SG_ MeterMaxRPMLimiter : 0|16@1+ (1,0) [0|65535] "RPM" INV
+ SG_ MeterLockMotorCmd : 16|1@1+ (1,0) [0|1] "" INV
+ SG_ MeterEnableRPMLimiter : 17|1@1+ (1,0) [0|1] "" INV
+ SG_ MeterTurnOffBatteryCmd : 18|1@1+ (1,0) [0|1] "" BMS
+ SG_ MeterForceDriveModeCmd : 19|1@1+ (1,0) [0|1] "" INV
+ SG_ MeterSpeedKmh : 24|8@1+ (1,0) [0|255] "km/h" Vector__XXX
+ SG_ MeterDischargeCurrentLimit : 32|8@1+ (1,0) [0|200] "A" INV
+ SG_ MeterChargeCurrentLimit : 40|8@1+ (1,0) [0|200] "A" INV
+
+BO_ 2315324176 CHG_Status_Output: 8 CHG
+ SG_ ChargerID : 0|16@1+ (1,0) [0|65535] "" BMS
+ SG_ ChargerMaxVoltageSetting : 16|8@1+ (1,0) [0|255] "V" BMS
+ SG_ ChargerMaxCurrentSetting : 24|8@1+ (1,0) [0|255] "A" BMS
+ SG_ ChargerOutputVoltage : 32|16@1+ (0.01,0) [0|110] "V" BMS
+ SG_ ChargerOutputCurrent : 48|8@1+ (0.25,0) [0|63.75] "A" BMS
+
+BA_DEF_  "BusType" STRING ;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","J1939PG";
+BA_DEF_DEF_  "BusType" "CAN";
+BA_DEF_DEF_  "GenMsgCycleTime" 250;
+BA_DEF_DEF_  "VFrameFormat" "ExtendedCAN";
+
+BA_ "VFrameFormat" BO_ 2315322640 1;
+BA_ "GenMsgCycleTime" BO_ 2315322640 10;
+BA_ "VFrameFormat" BO_ 2315323408 1;
+BA_ "GenMsgCycleTime" BO_ 2315323408 250;
+BA_ "VFrameFormat" BO_ 2315323664 1;
+BA_ "GenMsgCycleTime" BO_ 2315323664 250;
+BA_ "VFrameFormat" BO_ 2315323665 1;
+BA_ "GenMsgCycleTime" BO_ 2315323665 250;
+BA_ "VFrameFormat" BO_ 2315782418 1;
+BA_ "GenMsgCycleTime" BO_ 2315782418 250;
+BA_ "VFrameFormat" BO_ 2315323667 1;
+BA_ "GenMsgCycleTime" BO_ 2315323667 250;
+BA_ "VFrameFormat" BO_ 2315323668 1;
+BA_ "GenMsgCycleTime" BO_ 2315323668 250;
+BA_ "VFrameFormat" BO_ 2315323669 1;
+BA_ "GenMsgCycleTime" BO_ 2315323669 250;
+BA_ "VFrameFormat" BO_ 2316044560 1;
+BA_ "GenMsgCycleTime" BO_ 2316044560 250;
+BA_ "VFrameFormat" BO_ 2316044561 1;
+BA_ "GenMsgCycleTime" BO_ 2316044561 250;
+BA_ "VFrameFormat" BO_ 2316044562 1;
+BA_ "GenMsgCycleTime" BO_ 2316044562 250;
+BA_ "VFrameFormat" BO_ 2316044563 1;
+BA_ "GenMsgCycleTime" BO_ 2316044563 250;
+BA_ "VFrameFormat" BO_ 2316044564 1;
+BA_ "GenMsgCycleTime" BO_ 2316044564 250;
+BA_ "VFrameFormat" BO_ 2315323920 1;
+BA_ "GenMsgCycleTime" BO_ 2315323920 250;
+BA_ "VFrameFormat" BO_ 2315324176 1;
+BA_ "GenMsgCycleTime" BO_ 2315324176 250;
+
+VAL_ 2315322640 LockMode_V2 0 "Unlock Motor" 1 "Lock Motor" ;
+VAL_ 2315322640 SideStand_V2 0 "Normal Mode" 1 "Side Stand Mode" ;
+VAL_ 2315322640 EmergencyMode_V2 0 "Normal Mode" 1 "Emergency Mode" ;
+VAL_ 2315322640 ReverseMode_V2 0 "Normal Mode" 1 "Reverse Mode" ;
+VAL_ 2315322640 EnableRPMLimiter_V2 0 "Disable Limiter" 1 "Enable Limiter" ;
+VAL_ 2315322640 BrakingMode_V2 0 "Not Braking" 1 "Braking (Regen)" ;
+VAL_ 2315322640 ChargingMode_V2 0 "Drive Mode (Normal)" 1 "Charging Mode" ;
+VAL_ 2315322640 DriveMode_V2 0 "Parking" 1 "Mode 1" 2 "Mode 2" 3 "Mode 3" 4 "Sport Mode" ;
+VAL_ 2315323408 MotorError 0 "Normal" 1 "Motor Error" ;
+VAL_ 2315323408 HallError 0 "Normal" 1 "Hall Sensor Error" ;
+VAL_ 2315323408 ThrottleError 0 "Normal" 1 "Throttle Error" ;
+VAL_ 2315323408 ControllerError 0 "Normal" 1 "Controller/Inverter Error" ;
+VAL_ 2315323408 BrakeError 0 "Normal" 1 "Brake Error" ;
+VAL_ 2315323408 LimpHomeMode 0 "Normal" 1 "Limp Home Active" ;
+VAL_ 2315323408 LockMotorState 0 "Unlocked" 1 "Motor Locked" ;
+VAL_ 2315323408 BrakeState 0 "Not Braking" 1 "Braking" ;
+VAL_ 2315323408 SideStandState 0 "Stand Up (Normal)" 1 "Side Stand Down (Brake State)" ;
+VAL_ 2315323408 PRND_Status 0 "P (Parking)" 1 "R (Reverse)" 2 "N (Neutral)" 3 "D (Drive)" ;
+VAL_ 2315323408 GearModeStatus 0 "Parking" 1 "Mode 1 (Eco)" 2 "Mode 2 (Drive)" 3 "Mode 3 (Sport)" ;
+VAL_ 2315323408 OverCurrentFlag 0 "Normal" 1 "Over Current" ;
+VAL_ 2315323408 OverVoltageFlag 0 "Normal" 1 "Over Voltage" ;
+VAL_ 2315323408 UnderVoltageFlag 0 "Normal" 1 "Under Voltage" ;
+VAL_ 2315323408 InverterOverTempFlag 0 "Normal" 1 "Inverter Over Temperature" ;
+VAL_ 2315323408 MotorOverTempFlag 0 "Normal" 1 "Motor Over Temperature" ;
+VAL_ 2315323408 PowerSavingModeFlag 0 "Normal" 1 "Eco / Power Saving Mode" ;
+VAL_ 2315323665 BatteryChargeStatus 0 "Not Charging (Drive Mode)" 1 "Charging" ;
+VAL_ 2315323665 BatteryOverChargeStatus 0 "Normal" 1 "Over Charged" ;
+VAL_ 2315323665 BatteryOverDischargeStatus 0 "Normal" 1 "Over Discharged" ;
+VAL_ 2315323665 BatteryChargeOverCurrent 0 "Normal" 1 "Charge Over Current" ;
+VAL_ 2315323665 BatteryDischargeOverCurrent 0 "Normal" 1 "Discharge Over Current" ;
+VAL_ 2315323665 BatteryOverTempStatus 0 "Normal" 1 "Over Temperature" ;
+VAL_ 2315323665 BatteryUnderTempStatus 0 "Normal" 1 "Under Temperature" ;
+VAL_ 2315323920 MeterLockMotorCmd 0 "Unlock Motor" 1 "Lock Motor" ;
+VAL_ 2315323920 MeterEnableRPMLimiter 0 "Disable Limiter" 1 "Enable Limiter" ;
+VAL_ 2315323920 MeterTurnOffBatteryCmd 0 "Turn On Battery" 1 "Turn Off Battery" ;
+VAL_ 2315323920 MeterForceDriveModeCmd 0 "Normal Gear Switch" 1 "Force Mode 2 / D Mode" ;

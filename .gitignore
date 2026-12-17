@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+hasil/
+*.xlsx
+# data rekaman asli jangan di-commit (besar dan mungkin rahasia)
+*.csv
+!tests/**/*.csv

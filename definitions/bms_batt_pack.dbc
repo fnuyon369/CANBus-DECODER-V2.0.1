@@ -1,0 +1,139 @@
+VERSION ""
+
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+    CAT_DEF_
+    CAT_
+    FILTER
+    BA_DEF_DEF_
+    EV_DATA_
+    ENVVAR_DATA_
+    SGTYPE_
+    SGTYPE_VAL_
+    BA_DEF_SGTYPE_
+    BA_SGTYPE_
+    SIG_TYPE_REF_
+    VAL_TABLE_
+    SIG_GROUP_
+    SIG_VALTYPE_
+    SIGTYPE_VALTYPE_
+    BO_TX_BU_
+    BA_DEF_REL_
+    BA_REL_
+    BA_DEF_DEF_REL_
+    BU_SG_REL_
+    BU_EV_REL_
+    BU_BO_REL_
+    SG_MUL_VAL_
+
+BS_: 
+BU_: cell14 cell58 
+BO_ 2388921609 cell_1-4: 8 cell14
+   SG_ cell1 : 7|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell2 : 23|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell3 : 39|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell4 : 55|16@0+ (1,0) [0|1] "mV" Vector__XXX
+
+BO_ 2388987145 cell_5-8: 8 cell14
+   SG_ cell5 : 7|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell6 : 23|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell7 : 39|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell8 : 55|16@0+ (1,0) [0|1] "mV" Vector__XXX
+
+BO_ 2389052681 cell_912: 8 cell14
+   SG_ cell_9 : 7|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell_10 : 23|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell_11 : 39|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell_12 : 55|16@0+ (1,0) [0|1] "mV" Vector__XXX
+
+BO_ 2322468105 soc-cycle: 8 cell14
+   SG_ cycle : 39|16@0+ (1,0) [0|1] "cycle" Vector__XXX
+   SG_ soc : 7|16@0+ (0.1,0) [0|1] "%" Vector__XXX
+   SG_ soh : 23|16@0+ (0.1,0) [0|1] "%" Vector__XXX
+
+BO_ 2322533641 lowhigh: 8 cell14
+   SG_ higest : 7|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ highestCellNumber : 23|8@0+ (1,0) [0|1] "" Vector__XXX
+   SG_ lowest : 31|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ lowestCellNumber : 47|8@0+ (1,0) [0|1] "" Vector__XXX
+   SG_ aveCellVoltage : 55|16@0+ (1,0) [0|1] "mV" Vector__XXX
+
+BO_ 2322599177 TempVoltDiff: 8 cell14
+   SG_ maxTempCell : 7|8@0+ (1,0) [0|1] "" Vector__XXX
+   SG_ maxTempCellNumber : 15|8@0+ (1,0) [0|1] "" Vector__XXX
+   SG_ highCellVoltDiff : 55|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ minTempCellNumber : 47|8@0+ (1,0) [0|1] "" Vector__XXX
+   SG_ highTempDiff : 23|8@0+ (1,0) [0|1] "" Vector__XXX
+   SG_ lowTempDiff : 31|8@0+ (1,0) [0|1] "" Vector__XXX
+   SG_ minTempCell : 39|8@0+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 2389118217 cell_1316: 8 cell14
+   SG_ cell_13 : 7|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell_14 : 23|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell_15 : 39|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell_16 : 55|16@0+ (1,0) [0|1] "mV" Vector__XXX
+
+BO_ 2389183753 cell_1720: 8 cell14
+   SG_ cell_17 : 7|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell_18 : 23|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell_19 : 39|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell_20 : 55|16@0+ (1,0) [0|1] "mV" Vector__XXX
+
+BO_ 2389249289 cell_2124: 8 cell14
+   SG_ cell_21 : 7|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell_22 : 23|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell_23 : 39|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell_24 : 55|16@0+ (1,0) [0|1] "mV" Vector__XXX
+
+BO_ 2389314825 cell_2528: 8 cell14
+   SG_ cell_25 : 7|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell_26 : 23|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell_27 : 39|16@0+ (1,0) [0|1] "mV" Vector__XXX
+   SG_ cell_28 : 55|16@0+ (1,0) [0|1] "mV" Vector__XXX
+
+BO_ 2389445897 TempSensing: 8 cell14
+   SG_ tempSensing1 : 7|8@0+ (1,0) [0|1] "C" Vector__XXX
+   SG_ tempSensing2 : 15|8@0+ (1,0) [0|1] "C" Vector__XXX
+   SG_ tempSensing3 : 23|8@0+ (1,0) [0|1] "C" Vector__XXX
+   SG_ tempSensing4 : 31|8@0+ (1,0) [0|1] "C" Vector__XXX
+   SG_ tempSensing5 : 39|8@0+ (1,0) [0|1] "C" Vector__XXX
+   SG_ tempSensing6 : 47|8@0+ (1,0) [0|1] "C" Vector__XXX
+   SG_ tempSensing7 : 55|8@0+ (1,0) [0|1] "C" Vector__XXX
+   SG_ tempSensing8 : 63|8@0+ (1,0) [0|1] "C" Vector__XXX
+
+BO_ 2322402569 TotalVoltCurrent: 8 cell14
+   SG_ totalVoltage : 7|16@0+ (0.1,0) [0|1] "V" Vector__XXX
+   SG_ totalCurrent : 23|16@0- (0.1,0) [0|1] "A" Vector__XXX
+   SG_ remainCap : 39|16@0- (0.1,0) [0|1] "Ah" Vector__XXX
+   SG_ fullCharge : 55|16@0- (0.1,0) [0|1] "Ah" Vector__XXX
+
+BA_DEF_ BO_ "GenMsgBackgroundColor" STRING ;
+BA_DEF_ BO_ "GenMsgForegroundColor" STRING ;
+BA_DEF_ BO_ "matchingcriteria" INT 0 0;
+BA_DEF_ BO_ "filterlabeling" INT 0 0;
+BA_DEF_ BO_ "matchingcriteria" INT 0 0;
+BA_DEF_ BO_ "filterlabeling" INT 0 0;
+BA_DEF_ BO_ "matchingcriteria" INT 0 0;
+BA_DEF_ BO_ "filterlabeling" INT 0 0;
+BA_DEF_ BO_ "matchingcriteria" INT 0 0;
+BA_DEF_ BO_ "filterlabeling" INT 0 0;
+BA_DEF_DEF_ "GenMsgBackgroundColor" "#ffffff";
+BA_DEF_DEF_ "GenMsgForegroundColor" "#000000";
+BA_DEF_DEF_ "matchingcriteria" 0;
+BA_DEF_DEF_ "filterlabeling" 1;
+BA_DEF_DEF_ "matchingcriteria" 0;
+BA_DEF_DEF_ "filterlabeling" 1;
+BA_ "GenMsgForegroundColor" BO_ 2388921609 "#000000";
+BA_ "GenMsgForegroundColor" BO_ 2389052681 "#000000";
+BA_ "GenMsgForegroundColor" BO_ 2322533641 "#000000";
+BA_ "GenMsgForegroundColor" BO_ 2322599177 "#000000";
+BA_ "GenMsgBackgroundColor" BO_ 2322599177 "#ff00ff";
+BA_ "GenMsgForegroundColor" BO_ 2389118217 "#000000";
+BA_ "GenMsgForegroundColor" BO_ 2389183753 "#000000";
+BA_ "GenMsgForegroundColor" BO_ 2389445897 "#000000";
+BA_ "GenMsgForegroundColor" BO_ 2322402569 "#000000";
