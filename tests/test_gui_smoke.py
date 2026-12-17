@@ -6,8 +6,8 @@ import pytest
 pytest.importorskip("PySide6")
 pytest.importorskip("pyqtgraph")
 
-from bms_analyzer import Dbc, load_recording
-from bms_analyzer.sample import write_sample_csv, write_sample_csv_v2
+from canbus_decoder import Dbc, load_recording
+from canbus_decoder.sample import write_sample_csv, write_sample_csv_v2
 
 ROOT = Path(__file__).resolve().parents[1]
 DBC_V2 = ROOT / "definitions" / "API_CAN_Protocol_R1_VCU_0x05_Latest.dbc"
@@ -17,7 +17,7 @@ DBC = ROOT / "definitions" / "bms_batt_pack.dbc"      # DBC lama (V1.1) tetap ha
 @pytest.fixture(scope="module")
 def app():
     from PySide6 import QtWidgets
-    from bms_analyzer.gui.theme import QSS
+    from canbus_decoder.gui.theme import QSS
     a = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
     a.setStyleSheet(QSS)
     return a
@@ -25,7 +25,7 @@ def app():
 
 @pytest.fixture()
 def window(app, tmp_path):
-    from bms_analyzer.gui.main_window import MainWindow
+    from canbus_decoder.gui.main_window import MainWindow
     dbc = Dbc.load(DBC_V2)
     f = tmp_path / "2025_01_01_080000_a.csv"
     write_sample_csv_v2(f, dbc, 1200, gap_after=600, gap_s=12)
@@ -38,7 +38,7 @@ def window(app, tmp_path):
 
 @pytest.fixture()
 def legacy_window(app, tmp_path):
-    from bms_analyzer.gui.main_window import MainWindow
+    from canbus_decoder.gui.main_window import MainWindow
     dbc = Dbc.load(DBC)
     f = tmp_path / "2025_01_01_080000_a.csv"
     write_sample_csv(f, dbc, 200, gap_after=100)
@@ -94,7 +94,7 @@ def test_events_panel_discharge_and_charge(window):
 
 
 def test_event_without_charge_is_disabled(app, tmp_path):
-    from bms_analyzer.gui.main_window import MainWindow
+    from canbus_decoder.gui.main_window import MainWindow
     dbc = Dbc.load(DBC_V2)
     f = tmp_path / "2025_01_01_080000_short.csv"
     write_sample_csv_v2(f, dbc, 100)                           # 25 dtk: tidak ada regen
@@ -135,6 +135,6 @@ def test_screenshot(window, tmp_path):
 
 
 def test_selftest(tmp_path):
-    from bms_analyzer.gui.app import selftest
+    from canbus_decoder.gui.app import selftest
     out = tmp_path / "r.txt"
     assert selftest(str(out)) == 0 and out.read_text().startswith("SELFTEST OK")
