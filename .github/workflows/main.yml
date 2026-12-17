@@ -1,0 +1,85 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Run tests
+        run: python -m pytest -q
+        env:
+          QT_QPA_PLATFORM: offscreen
+
+  build:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install build dependencies
+        run: python -m pip install -r requirements-build.txt
+      - name: Build EXE (PyInstaller)
+        run: pyinstaller canbus_decoder.spec --noconfirm --clean
+      - name: Selftest EXE hasil build
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP "selftest.txt"
+          $p = Start-Process -FilePath "dist\CANBusdecoder\CANBusdecoder.exe" -ArgumentList "--selftest", $out -Wait -PassThru
+          if (Test-Path $out) { Get-Content $out }
+          if (-not ((Test-Path $out) -and (Get-Content $out -Raw).StartsWith("SELFTEST OK"))) { Write-Error "Selftest tidak melaporkan OK"; exit 1 }
+          if ($p.ExitCode -ne 0) { Write-Error "Selftest gagal (exit code $($p.ExitCode))"; exit 1 }
+      - name: Kemas ZIP
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq "tag") { $ver = $env:GITHUB_REF_NAME } else { $ver = "dev-" + $env:GITHUB_SHA.Substring(0, 7) }
+          $zip = "CANBus Decoder V2.0.1-windows-x64.zip"
+          Compress-Archive -Path "dist\CANBusdecoder" -DestinationPath $zip
+          "ZIP_NAME=$zip" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CANBus Decoder V2.0.1-windows-x64
+          path: ${{ env.ZIP_NAME }}
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: CANBus Decoder V2.0.1-windows-x64
+          path: dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true
