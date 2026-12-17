@@ -4,12 +4,12 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from bms_analyzer import Dbc, load_recording
-from bms_analyzer.analysis import control_rows, key_events, pack_info
-from bms_analyzer.dataset import add_derived
-from bms_analyzer.exporter import export_xlsx
-from bms_analyzer.sample import write_sample_csv_v2
-from bms_analyzer.settings import Settings
+from canbus_decoder import Dbc, load_recording
+from canbus_decoder.analysis import control_rows, key_events, pack_info
+from canbus_decoder.dataset import add_derived
+from canbus_decoder.exporter import export_xlsx
+from canbus_decoder.sample import write_sample_csv_v2
+from canbus_decoder.settings import Settings
 
 ROOT = Path(__file__).resolve().parents[1]
 DBC_V2 = ROOT / "definitions" / "API_CAN_Protocol_R1_VCU_0x05_Latest.dbc"
