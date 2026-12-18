@@ -220,8 +220,11 @@ class MainWindow(QtWidgets.QMainWindow):
         self.warn_label.setWordWrap(True)
         self.warn_label.hide()
         lay.addWidget(self.warn_label)
-        # chip status
-        chips = QtWidgets.QHBoxLayout()
+        # chip status (bungkus scroll horizontal agar tidak memaksa jendela melebar)
+        chip_host = QtWidgets.QWidget()
+        chip_host.setStyleSheet("background: transparent;")
+        chips = QtWidgets.QHBoxLayout(chip_host)
+        chips.setContentsMargins(0, 0, 0, 0)
         chips.setSpacing(6)
         self.chip_all = Chip("Belum ada data", "off")
         chips.addWidget(self.chip_all)
@@ -229,7 +232,17 @@ class MainWindow(QtWidgets.QMainWindow):
         for c in self.chips.values():
             chips.addWidget(c)
         chips.addStretch(1)
-        lay.addLayout(chips)
+
+        chip_scroll = QtWidgets.QScrollArea()
+        chip_scroll.setWidgetResizable(True)
+        chip_scroll.setFrameShape(QtWidgets.QFrame.NoFrame)
+        chip_scroll.setVerticalScrollBarPolicy(QtCore.Qt.ScrollBarAlwaysOff)
+        chip_scroll.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAsNeeded)
+        chip_scroll.setWidget(chip_host)
+        chip_scroll.setFixedHeight(chip_host.sizeHint().height() + 4)
+        lay.addWidget(chip_scroll)
+
+      
         # kartu utama (kompak)
         hero = QtWidgets.QHBoxLayout()
         hero.setSpacing(8)
@@ -246,8 +259,9 @@ class MainWindow(QtWidgets.QMainWindow):
         self.kpis = {}
         for name, unit, col, dec in KPI:
             card = KpiCard(name, unit)
+            card.setMinimumWidth(0)
             self.kpis[col] = (card, dec)
-            row.addWidget(card)
+            row.addWidget(card, 1)
         lay.addLayout(row)
         # tab: sisa ruang vertikal seluruhnya untuk grafik
         self.tabs = QtWidgets.QTabWidget()
