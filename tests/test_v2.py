@@ -46,7 +46,7 @@ def test_decode_v2_cells_in_mv_and_aliases(rec):
 def test_events_discharge_negative_charge_positive(rec):
     ev = {e.key: e for e in key_events(rec)}
     cur = rec.wide["totalCurrent"]
-    assert ev["discharge"].label == "Discharge maks" and ev["charge"].label == "Charge / Regen maks"
+    assert ev["discharge"].label == "Discharge Max" and ev["charge"].label == "Charge / Regen Max"
     assert ev["discharge"].value.replace("−", "-").replace(",", ".").split()[0] == f"{cur.min():.1f}"
     assert ev["charge"].value.replace(",", ".").split()[0] == f"+{cur.max():.1f}"
     assert cur.min() < 0 < cur.max()
