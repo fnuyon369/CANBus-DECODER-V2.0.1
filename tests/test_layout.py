@@ -68,7 +68,7 @@ def test_nothing_overlaps_or_is_clipped(app, rec, size):
     assert_disjoint(win, list(win.checklist.boxes.values()), "checklist")
     cards = win.ev_host.findChildren(EventCard)
     assert len(cards) >= 5
-    assert_disjoint(win, cards, "Events")
+    assert_disjoint(win, cards, "EVENTS")
     for c in cards:                                    # teks peristiwa tidak terpotong
         assert c.height() >= c.sizeHint().height()
     for c in [win.hero_speed, win.hero_soc, win.hero_pow, *[k for k, _ in win.kpis.values()]]:
