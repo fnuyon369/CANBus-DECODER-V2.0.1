@@ -342,6 +342,8 @@ class MainWindow(QtWidgets.QMainWindow):
         self.hint_label = h_label("", "m")
         self.cursor_label = h_label("", "m")
         self.cursor_label.setStyleSheet("font-weight:600;")
+        for lb in (self.count_label, self.hint_label, self.cursor_label):
+            lb.setMinimumWidth(1)      # boleh menyusut (teks terpotong) daripada memaksa panel melebar
         head.addWidget(title)
         head.addWidget(self.count_label)
         head.addWidget(self.hint_label)
