@@ -82,7 +82,7 @@ def test_events_panel_discharge_and_charge(window):
     keys = [e.key for e in window._events]
     assert keys[:2] == ["discharge", "charge"]
     labels = [e.label for e in window._events[:2]]
-    assert labels == ["Discharge maks", "Charge / Regen maks"]
+    assert labels == ["Discharge Max", "Charge / Regen Max"]
     ev = window._events[0]
     assert ev.value.startswith("−")                            # negatif terjauh dari nol
     window._goto(ev.time)                                      # klik peristiwa -> kursor lompat
@@ -110,7 +110,7 @@ def test_hero_cards_and_chips(window):
     assert window.hero_speed.gear.text() in ("D", "N")
     assert window.chip_all.text().startswith("Semua normal")
     assert window.kpis["trip_km"][0].value.text() != "—"
-    assert window.tabs.tabText(1).replace("&&", "&") == "Sel & suhu"
+    assert window.tabs.tabText(1).replace("&&", "&") == "Cells & Temp suhu"
 
 
 def test_tabs_control_and_pack(window):
