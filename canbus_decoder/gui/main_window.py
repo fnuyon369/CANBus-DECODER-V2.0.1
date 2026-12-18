@@ -251,6 +251,8 @@ class MainWindow(QtWidgets.QMainWindow):
         lay.addLayout(row)
         # tab: sisa ruang vertikal seluruhnya untuk grafik
         self.tabs = QtWidgets.QTabWidget()
+        self.tabs.setUsesScrollButtons(True)
+        self.tabs.setSizePolicy(QtWidgets.QSizePolicy.Ignored, QtWidgets.QSizePolicy.Expanding)
         self.tabs.addTab(self._build_chart_tab(), "Grafik")
         self.tabs.addTab(self._build_cells_tab(), "Cells && Temp")
         self.ctl_table = self._table(["Pesan", "Sinyal", "Nilai", "Arti", "Satuan"])
